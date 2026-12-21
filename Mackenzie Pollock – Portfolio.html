@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mackenzie Pollock – Portfolio</title>
+<meta name="claude:search" content="Portfolio of Mackenzie Pollock, a computer science student looking for a summer technical internship. Has a playable mini dinosaur game, a case study of an Arduino Uno dinosaur game project, and links to four websites. Looks like a clean developer portfolio with a retro LCD screen theme.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#f1f5ee; --ink:#1d2b22; --muted:#53635a; --line:#cfdacb;
+  --lcd:#b8cc9d; --lcd-ink:#233019; --accent:#c93a5e; --accent-ink:#ffffff;
+  --head:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#121915; --ink:#e7eee3; --muted:#a2b2a6; --line:#2c3a31;
+    --accent:#f0708f; --accent-ink:#1a0a10; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121915; --ink:#e7eee3; --muted:#a2b2a6; --line:#2c3a31;
+  --accent:#f0708f; --accent-ink:#1a0a10; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{box-sizing:border-box;scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(--body)}
+main{max-width:46rem;margin:0 auto;padding:2.5rem 1.25rem 4rem}
+h1,h2,h3{font-family:var(--head);line-height:1.1;margin:0}
+h1{font-size:clamp(2.4rem,9vw,3.8rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:1.8rem;font-weight:800;letter-spacing:-.01em;margin-bottom:.9rem}
+h3{font-size:1.2rem;font-weight:600}
+p{margin:0 0 1rem;max-width:62ch}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+section{padding-top:3.5rem}
+.lead{font-size:1.2rem;color:var(--muted);margin-top:1rem}
+nav{display:flex;gap:1.25rem;flex-wrap:wrap;margin-top:1.5rem;font-weight:600}
+nav a{color:var(--ink)}
+.lcd-wrap{margin-top:2.25rem;max-width:24rem}
+.lcd{background:var(--lcd);color:var(--lcd-ink);border:4px solid var(--ink);border-radius:10px;padding:.9rem 1.1rem;
+  font:700 1.55rem/1.25 "Courier New",ui-monospace,monospace;letter-spacing:.12em;white-space:pre;margin:0;overflow:hidden;
+  box-shadow:inset 0 0 0 2px rgba(35,48,25,.25)}
+.lcd-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:.7rem;font-size:.95rem;color:var(--muted)}
+button.jump{font:600 1rem var(--body);background:var(--accent);color:var(--accent-ink);border:0;border-radius:999px;padding:.55rem 1.3rem;cursor:pointer}
+button.jump:active{transform:translateY(1px)}
+.note{font-size:.9rem;color:var(--muted);margin-top:.5rem}
+dl.parts{display:grid;grid-template-columns:max-content 1fr;gap:.5rem 1.5rem;margin:1.25rem 0 1.75rem;padding:1.1rem 0;border-block:1px solid var(--line)}
+dl.parts dt{font-weight:600}
+dl.parts dd{margin:0;color:var(--muted)}
+.steps h3{margin:1.6rem 0 .35rem}
+.sites{list-style:none;margin:0;padding:0}
+.sites li{display:grid;grid-template-columns:7.5rem 1fr;gap:.25rem 1.5rem;padding:1.1rem 0;border-top:1px solid var(--line)}
+.sites li:last-child{border-bottom:1px solid var(--line)}
+.sites .when{color:var(--muted);font-size:.95rem}
+.sites p{margin:.2rem 0 0;color:var(--muted)}
+.contact a{display:inline-block;margin-right:1.25rem}
+footer{margin-top:4rem;color:var(--muted);font-size:.9rem}
+@media (max-width:30rem){
+  .sites li{grid-template-columns:1fr}
+  dl.parts{grid-template-columns:1fr;gap:.1rem}
+  dl.parts dd{margin-bottom:.6rem}
+  .lcd{font-size:1.3rem}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Mackenzie Pollock</h1>
+  <p class="lead">Computer science student at BYU–Idaho looking for a summer technical internship. I build websites and small hardware projects, and I like showing how they work.</p>
+  <nav aria-label="Sections">
+    <a href="#arduino">Arduino game</a>
+    <a href="#websites">Websites</a>
+    <a href="#teaching">Teaching</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="lcd-wrap">
+    <pre class="lcd" id="lcd" role="img" aria-label="A small dinosaur game you can play. Press the jump button or the space bar."></pre>
+    <div class="lcd-bar">
+      <span id="score" aria-live="off">Cleared: 0</span>
+      <button class="jump" id="jump" type="button">Jump</button>
+    </div>
+    <p class="note">A mini re-creation of my Arduino game, made for this page. Press Jump or the space bar.</p>
+  </div>
+</header>
+
+<section id="arduino">
+  <h2>Arduino dinosaur game</h2>
+  <p>My final project for the BYU–Idaho hardware course was a playable dinosaur game that runs on an Arduino Uno. A joystick makes the dinosaur jump, and an LCD screen shows the game.</p>
+  <dl class="parts">
+    <dt>Board</dt><dd>Arduino Uno, from a starter kit</dd>
+    <dt>Input</dt><dd>Joystick</dd>
+    <dt>Display</dt><dd>LCD screen</dd>
+    <dt>Build</dt><dd>Breadboard and jumper wires</dd>
+    <dt>Code</dt><dd>C++</dd>
+  </dl>
+  <div class="steps">
+    <h3>Wiring</h3>
+    <p>I followed a wiring diagram from an open-source GitHub repository rather than designing the schematic myself. I assembled the circuit on a breadboard, connecting the LCD and joystick to the Uno with jumper wires.</p>
+    <h3>Debugging</h3>
+    <p>The first builds didn&rsquo;t work. I rechecked and rewired the whole circuit by hand several times to rule out loose or misplaced connections. When the hardware looked right, I ran my code through an AI assistant to find and fix the errors.</p>
+  </div>
+</section>
+
+<section id="websites">
+  <h2>Websites</h2>
+  <p>Four sites I designed and built. The full list, with links to each one, is on <a href="https://mackenzie-pollock.github.io/wdd131/portfolio/projects.html">my projects page</a>.</p>
+  <ul class="sites">
+    <li><span class="when">January 2024</span><div><h3>First personal site</h3><p>My first site. It links to the projects from my first web design and development class.</p></div></li>
+    <li><span class="when">Fall 2024</span><div><h3>Technical Teamwork guide</h3><p>An informational site about the dating scene in Rexburg, built with a team. I developed the front end for multiple site functions.</p></div></li>
+    <li><span class="when">December 2024</span><div><h3>Christmas list</h3><p>A site for my family so they know what to get me. About 2 hours of work, using only HTML and CSS.</p></div></li>
+    <li><span class="when">Web Design class</span><div><h3>Mission statement</h3><p>A practice project for adding JavaScript to a page.</p></div></li>
+  </ul>
+</section>
+
+<section id="teaching">
+  <h2>Teaching assistant</h2>
+  <p>From September 2024 to April 2025 I was a teaching assistant for Web Design &amp; Development (WDD 130) at BYU–Idaho. I graded assignments, gave students feedback on their HTML and CSS, helped them debug their code, and shared assignment expectations and deadlines.</p>
+</section>
+
+<section id="contact" class="contact">
+  <h2>Contact</h2>
+  <p>I&rsquo;m looking for a summer internship. The quickest way to reach me is email.</p>
+  <p>
+    <a href="mailto:pollockmackenzie312@gmail.com">pollockmackenzie312@gmail.com</a>
+    <a href="https://www.linkedin.com/in/mackenzie-pollock-b70b6129b">LinkedIn</a>
+    <a href="https://github.com/mackenzie-pollock">GitHub</a>
+  </p>
+</section>
+
+<footer>Mackenzie Pollock · Roseville, California</footer>
+</main>
+
+<script>
+(function(){
+  var W=16, cx=W-1, jump=0, score=0, timer=null;
+  var lcd=document.getElementById('lcd'), sc=document.getElementById('score'), btn=document.getElementById('jump');
+  function draw(){
+    var top=new Array(W+1).join(' ').split(''), bot=new Array(W+1).join('_').split('');
+    if(jump>0){top[2]='D';}else{bot[2]='D';}
+    if(cx>=0&&cx<W){bot[cx]='Y';}
+    lcd.textContent=top.join('')+'\n'+bot.join('');
+    sc.textContent='Cleared: '+score;
+  }
+  function tick(){
+    cx--; if(jump>0){jump--;}
+    if(cx===2&&jump===0){score=0;cx=W+2;}
+    else if(cx<0){score++;cx=W-1+Math.floor(Math.random()*6);}
+    draw();
+  }
+  function go(){ if(jump===0){jump=4;} if(!timer){timer=setInterval(tick,170);} draw(); }
+  btn.addEventListener('click',go);
+  document.addEventListener('keydown',function(e){
+    if(e.code==='Space'&&e.target===document.body){e.preventDefault();go();}
+  });
+  draw();
+})();
+</script>
+</body>
+</html>
